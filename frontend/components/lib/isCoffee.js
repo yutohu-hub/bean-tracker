@@ -25,8 +25,11 @@ const FORM_NOT_COFFEE = [
   /gift ?box|ギフトボックス|tasting ?box|taster ?box|sample ?box|\bsampler\b|discovery ?box|assort|collection ?box|selection ?box|twin ?box|box ?set|box of \d+|advent|catalog ?box/,
   // RTD缶・缶飲料（"Cold Brew ... [Roast]"や"Nitrogen Washed"は豆/精製なので除外しない）
   /\bcanned\b|mini ?can\b|can ?chiller|\bchiller\b|\bmiir\b|iced ?latte|\brtd\b|ready.?to.?drink|缶コーヒー/,
-  // ドリップバッグ（挽いた粉の個包装。豆ではない）
-  /drip ?bags?|ドリップバッグ|drip ?pack|ドリップパック|drip ?coffee ?bag|coffee ?drip ?bag|dripbag/,
+  /* ドリップバッグ（挽いた粉の個包装。豆ではない）
+     中国語圏は「掛耳」「濾掛」と書く（簡体字は「挂耳」「滤挂」）。
+     実測（2026-11、巡回の豆10,967件）: この書き方のドリップバッグが111件、
+     豆として図鑑に並んでいた。英語と日本語の綴りだけ見ていたため。 */
+  /drip ?bags?|ドリップバッグ|drip ?pack|ドリップパック|drip ?coffee ?bag|coffee ?drip ?bag|dripbag|掛耳|挂耳|耳掛|濾掛|滤挂/,
   // コールドブリュー・水出し（RTD/濃縮/粉。豆ではない）
   /cold ?brew|コールドブリュー|水出し|アイスコーヒー/,
   // インスタント・フリーズドライ
