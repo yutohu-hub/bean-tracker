@@ -50,6 +50,31 @@ const FORM_NOT_COFFEE = [
   /drinking ?chocolate|chocolate ?bar|ground ?chocolate|chocolate ?(product|strudel|waffle|bark)|板チョコ|specialty ?chocolate|\braaka\b|cocoa ?(bar|powder|nibs)|cacao ?(bar|nibs|powder)|cupcakes?|strudel|waffle ?cone|soft ?bar|croissant/,
   // シロップ・雑貨・パーツ・食器/器具ブランド
   /\bsyrup\b|シロップ|\bposter\b|\bjournal\b|\bpuzzles?\b|repair ?kit|kintsugi|gift ?wrap|wrapping ?paper|\bbrush\b|ブラシ|\blid\b|\bstraw\b|shoelace|\bkinto\b|\bceado\b|\bfetco\b|p[äa]llo/,
+  /* 実データ 9,714件を見直して見つかった、まだ残っていた goods。
+     語を広く足すのではなく、実際に並んでいた物だけを狙う。
+
+     「filter」のような語で消す手は使えないと測って分かっている——
+     この語に当たる354件は、ほぼ全部が本物の豆だった
+     （ETHIOPIA Yirgacheffe Xinoo FILTER ＝フィルター用の焙煎）。
+     だから器具は製品名・ブランド名で狙う。 */
+  // 器具のブランドと型番。豆の名前と当たらないものだけ
+  /keepcup|nanofoamer|subminimal|filtropa|bialetti|\balessi\b|aillio|bullet ?r[12]|\bstagg\b|flowtip|upshot|coffeesock|cafeti[èe]re|herdkanne/,
+  // ORIGAMI はドリッパーのブランドだが、豆の名前にも使われうる。
+  // 器具の語と並んでいるときだけ外す
+  /origami.*(dripper|bowl|bol|coupelle|socle|stand|holder)|(socle|coupelle).*origami|cupping ?bowl|bol de cupping/,
+  // 北欧語の定期便・試飲会。英語の subscription / cupping session では当たらない
+  /gaveabonnement|kaffeabonnement|kaffeprovning|\bprovning\b/,
+  // 詰め合わせのかご。中身は豆かもしれないが、1銘柄の値段として出せない
+  /\bhamper\b/,
+  // 催しの予約枠
+  /\brsvp\b|tasting ?session|jazz ?@/,
+  // ロゴ入りのマグ。"マグカップ" とは書かずに "ロゴマグ" で売る店がある
+  /オリジナルロゴ|ロゴマグ|logo ?(mug|tee|t-?shirt|cap|tote)/,
+  // 店が消し忘れた試験用の商品・中身のない項目。
+  // 名前そのものか、"test roast" という言い方だけを見る。
+  // 頭の test を広く拾うと "Test Kitchen Blend" のような豆を巻き込む
+  // （試験が自分で捕まえた）。大文字の TEST は下の isCoffeeBean で見る。
+  /^test ?roast\b|^test$|^gifts?$|^discovery$|^handle$/,
   // まだ残っていたコーヒー器具・パーツ（"| Filter |" 等の焙煎表記は除外しない）
   /coffee ?mill|\bcutter\b|stainless ?steel|deodorizer|消臭|\bflannel\b|ネル|\bsibarist\b|\borea\b|flo ?screen|cera ?filter|wave ?filters?|dripkit|key ?holder|\bholder\b|\breplacement\b|zebrang/,
   // 日本語の非コーヒー（ギフト/セット/焼き菓子など。"ブレンド"はコーヒーなので除外しない）
@@ -366,6 +391,11 @@ export function isCoffeeBean(bean) {
   const raw = (bean && bean.name) || "";
   const n = raw.replace(/&#8211;/g, "-").replace(/&#038;/g, "&").replace(/&amp;/g, "&").toLowerCase();
   if (/cup of excellence|\bcoe\b/.test(n)) return true; // COEはコーヒー
+  /* 店が消し忘れた試験用の商品。大文字の TEST を1語として見る。
+     小文字まで含めて拾うと "Test Kitchen Blend" のような豆を巻き込むので、
+     ここだけ元の綴りを見る（実データ: TEST-ADS / TEST Rogue Wave /
+     TEST FOR RECHARGE / TEST-ZAPIER-TEMPORAL-BORRAR）。 */
+  if (/\bTEST\b/.test(raw)) return false;
   if (FORM_NOT_COFFEE.some((re) => re.test(n))) return false;
   if (bean && bean.kind === "c") return true;             // 店が「コーヒー」と書いている
   return !GUESS_NOT_COFFEE.some((re) => re.test(n));

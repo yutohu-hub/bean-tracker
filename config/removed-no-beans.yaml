@@ -468,3 +468,47 @@ removed:
   - name: "Origin Coffee Roasting"
     country: "ZA"
     key: originza          # africaMideast / Cape Town
+
+  # ---- 2回目: goods を外したあとに豆0件になった店 ----
+  # 器具・催し・試験用の商品を図鑑から外した結果、売っているものが
+  # 1件も豆でなくなった店を含む（Sample Coffee は試飲セットと洗剤と
+  # パーツだけ、No Coffee はバッグとキーホルダーと缶だけ）。
+  - name: "Sample Coffee"
+    country: "AU"
+    key: samecafe          # oceania
+  - name: "Doubleshot"
+    country: "CZ"
+    key: doubleshot          # europe
+  - name: "Coffee Circle"
+    country: "DE"
+    key: coffeecircle          # europe
+  - name: "Laynes Espresso"
+    country: "GB"
+    key: laynes          # uk
+  - name: "No Coffee"
+    country: "JP"
+    key: nocoffee          # eastAsia
+  - name: "Ogawa Coffee"
+    country: "JP"
+    key: ogawa          # eastAsia
+  - name: "Yanaka Coffee"
+    country: "JP"
+    key: yanaka          # eastAsia
+  - name: "Coffee Libre"
+    country: "KR"
+    key: coffeelibre          # eastAsia
+  - name: "Fritz Coffee"
+    country: "KR"
+    key: fritz          # eastAsia
+  - name: "Manufact Coffee"
+    country: "KR"
+    key: manufact          # eastAsia
+  - name: "Kaffa"
+    country: "NO"
+    key: kaffaoslo          # nordic
+  - name: "Coffee Tonya PH"
+    country: "PH"
+    key: coffeetonyaph          # seAsiaIndia
+  - name: "Coffee Stopover"
+    country: "TW"
+    key: coffeestopover          # eastAsia

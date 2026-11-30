@@ -85,6 +85,35 @@ const NOT_COFFEE = [
   "NO COFFEE CORDURA MULTI WALLET", "NO COFFEE × TANGRAM HENRY POLO S/S",
   "NO COFFEE × OLU PRODUCTS ニットバッグ", "NO GOLF TOURTEE 26S/S", "N ロゴ　プレート",
   "DOGWOOD NALGENE", "Stanley Classic Perfect Pour Over",
+  /* 実データ 9,714件を見直して見つかった goods。
+     どれも実際に図鑑に並んでいたもので、全件を目で見て豆でないことを確かめてある。 */
+  // 器具のブランドと型番
+  "KeepCup Brew, Latte - 12oz", "Subminimal NanoFoamer V2",
+  "Subminimal UpShot Mirror espressospeil", "Stagg EKG (0.9L, EU, 220V) Base",
+  "Stagg [XF] Pourover", "Stagg X Pour Over Filters",
+  "Filtropa kaffefilter No. 4", "Filtropa White Size 4", "Filtropa Size 4 papers",
+  "Alessi Vite", "Alessi Moka", "Alessi - Menhir - cafetière Italienne",
+  "Cafetière italienne La Conica - Alessi", "Bialetti Herdkanne Venus",
+  "Bialetti Moka Christmas Bundle", "Ibili - Cafetière Vintage",
+  "焙煎機 Aillio Bullet R2 Pro（アイリオ バレット R2 プロ）",
+  // 機械に豆が1袋付いてくるものも、売っているのは機械
+  "Aarke - Cafetière électrique + 1 sachet de café d'exception + 1 boite",
+  // ORIGAMI はドリッパーのブランド。器具の語と並んでいるときだけ落とす
+  "Socle Origami en bois", "Origami - coupelle doseuse air",
+  "ORIGAMI - Bol de cupping", "Origami - Cupping Bowl",
+  // 北欧語の定期便・試飲会。英語の subscription / cupping session では当たらない
+  "Gaveabonnement fra Kaffa på 250g", "Kaffeabonnement hos Kaffa på 250g",
+  "Kaffeprovning i rosteriet", "Öppen kaffeprovning på Kaffets dag!",
+  // 詰め合わせのかご。中身は豆かもしれないが、1銘柄の値段として出せない
+  "TCA Hamper 001", "The Everyday Hamper",
+  // 催しの予約枠
+  "(RSVP by 10 Dec 2025) Jazz @ New Bahru with The Jazzlings",
+  "Tasting Session: World Barista Champion", "Coffee Tasting Sessions",
+  // ロゴ入りのマグ。"マグカップ" とは書かずに "ロゴマグ" で売る店がある
+  "Common オリジナルロゴマグ",
+  // 店が消し忘れた試験用の商品・中身のない項目
+  "TEST-ADS", "TEST Rogue Wave", "Test Roast Coffee", "TEST FOR RECHARGE",
+  "TEST-ZAPIER-TEMPORAL-BORRAR", "Gifts", "Gift", "Discovery", "Handle",
 ];
 
 // 豆。規則を足したせいで消えては困るもの
@@ -119,6 +148,19 @@ const COFFEE = [
   /* 雑貨を落とす語で巻き添えにしかけた豆。
      "table" は入れていない（"The Cupping Table" が消えるため）。 */
   "The Cupping Table", "The Dessert Table",
+  /* 器具を落とす語で巻き添えにしかけた豆。実データで測って分かったもの。
+     "filter" で消す手は使えない——この語に当たる354件はほぼ全部が
+     フィルター用の焙煎で、本物の豆だった。 */
+  "ETHIOPIA Yirgacheffe Xinoo FILTER", "FILTER - Kenya Kirinyaga KIANGOTHE AA",
+  "Filter/Espresso - Uganda Bulambuli KIWABO Natural",
+  "Spring Bloom - Filterröstung",                  // ドイツ語のフィルター焙煎
+  "Moka Premium Blend",                            // moka は豆の名前にもなる
+  "Rising Star Mill Seasonal Blend",               // mill が入っているだけの豆
+  "Las Virginias — 2026 Cup of Excellence Honduras #4",   // Cup は COE の Cup
+  "Test Kitchen Blend",                            // 大文字の TEST でなければ豆
+  "Latest Harvest Ethiopia",                       // TEST を含む語を切り出さない
+  "Discovery Blend",                               // 名前そのものでなければ豆
+  "Gift of Ethiopia Guji Natural",                 // gift が頭に無ければ豆
 ];
 
 /* 店が product_type に「コーヒー」と書いている商品（kind="c"）。
