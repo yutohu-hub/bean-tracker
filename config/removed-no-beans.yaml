@@ -512,3 +512,16 @@ removed:
   - name: "Coffee Stopover"
     country: "TW"
     key: coffeestopover          # eastAsia
+
+  # ---- 3回目: NOW が0の店（いま売っている豆が1件も取れない）----
+  # どれも在庫も売り切れも無く、過去の記録（ARCHIVE）しか残っていない。
+  # 巡回は続けているので、また豆が取れるようになれば自動で戻る。
+  - name: "Beasty Coffee"
+    country: "JP"
+    key: beasty          # eastAsia / ARCHIVE 6件
+  - name: "Friedhats"
+    country: "NL"
+    key: friedhats          # europe / ARCHIVE 12件
+  - name: "Barista Parlor"
+    country: "US"
+    key: baristaparlor          # northAmerica / ARCHIVE 5件

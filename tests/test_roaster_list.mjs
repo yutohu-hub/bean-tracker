@@ -1,11 +1,12 @@
-/* ロースター一覧に「豆のログが無い店」が出ないことを確かめる。
+/* ロースター一覧に「いま買える豆が無い店」が出ないことを確かめる。
  *
- * 実測（2026-11）: 図鑑431店のうち156店が豆0件だった。名前だけ並んで
- * 押しても何も無い店は、図鑑として正しくない。
+ * 実測（2026-11）: 図鑑431店のうち156店が豆0件、さらに3店が過去の記録
+ * （ARCHIVE）しか残っていない状態だった。名前だけ並んで押しても
+ * 何も無い店は、図鑑として正しくない。
  *
- * 肝は「NOWだけで数えない」こと。いま売り切れているだけの店は
- * ログが取れている店で、消してはいけない。消えたことは画面を見ても
- * 分からないので、機械に見張らせる。
+ * 数えるのは NOW だけ。売り切れや過去の記録しか無い店は、いまその店の
+ * 棚から豆のログが取れていないということなので出さない。
+ * 消えたことは画面を見ても分からないので、機械に見張らせる。
  *
  *   node tests/test_roaster_list.mjs
  */
@@ -56,17 +57,18 @@ const eq = (label, got, want) => {
 
 // 豆が1件も無い店は出ない
 eq("豆0件の店は出ない", keys().includes("empty"), false);
-// 売り切れしかない店・アーカイブしかない店は出る（ログは取れている）
-eq("売り切れだけの店は出る", keys().includes("soldonly"), true);
-eq("アーカイブだけの店は出る", keys().includes("archonly"), true);
+// 売り切れ・過去の記録しか無い店も出ない（いま棚から取れていない）
+eq("売り切れだけの店は出ない", keys().includes("soldonly"), false);
+eq("アーカイブだけの店は出ない", keys().includes("archonly"), false);
 eq("在庫がある店は出る", keys().includes("withnow"), true);
-eq("出る店数", keys().length, 3);
+eq("出る店数", keys().length, 1);
 // 並びは在庫の多い順のまま
-eq("在庫の多い店が先", keys()[0], "withnow");
+eq("在庫のある店が先", keys()[0], "withnow");
 // 検索しても豆0件の店は出てこない
 eq("検索でも出ない", keys({ query: "Empty" }), []);
-eq("検索は効く", keys({ query: "Sold" }), ["soldonly"]);
-eq("都市でも引ける", keys({ query: "福岡" }), ["archonly"]);
+eq("検索でも売り切れだけの店は出ない", keys({ query: "Sold" }), []);
+eq("検索は効く", keys({ query: "Now" }), ["withnow"]);
+eq("都市でも引ける", keys({ query: "東京" }), ["withnow"]);
 
 // 数え方そのもの
 eq("全状態の合計", all, { withnow: 2, soldonly: 1, archonly: 1 });
@@ -81,4 +83,4 @@ if (fails.length) {
   for (const f of fails) console.log("   " + f);
   process.exit(1);
 }
-console.log("✓ 豆のログが無い店は一覧に出ないこと 12件");
+console.log("✓ いま買える豆が無い店は一覧に出ないこと 13件");
