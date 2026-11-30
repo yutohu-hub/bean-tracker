@@ -116,6 +116,11 @@ jobs:
         working-directory: .
         run: node tests/test_roaster_merge.mjs
 
+      # 豆のログが1件も無い店を、ロースター一覧に出さないこと。
+      # 消えたことは画面を見ても分からないので、ここで縛る
+      - name: ロースター一覧に空の店が出ないこと
+        run: node tests/test_roaster_list.mjs
+
       # 公開と同じ条件（サブパスあり）で書き出せるところまで確かめる
       - name: 静的ビルド
         env:

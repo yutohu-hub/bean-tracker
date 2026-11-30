@@ -21,7 +21,7 @@ import { isReturningFromCheckout } from "./lib/billing";
 import { readUrlState, writeUrlState, onUrlChange } from "./lib/urlState";
 import { LEGEND, beanStyle } from "./lib/palette";
 import { PRICE_BANDS, PROCESSES, priceBandLabel, filterBeans, filterRoasters,
-         countNowByRoaster, pageWindow } from "./lib/catalog";
+         countNowByRoaster, countAllByRoaster, pageWindow } from "./lib/catalog";
 
 /* ============================================================
    BEAN TRACKER — プロトタイプ v0.1
@@ -358,9 +358,12 @@ export default function BeanTracker() {
   const shownBeans = beanIds.length ? sharedBeans : filtered;
 
   const nowCountByRoaster = useMemo(() => countNowByRoaster(BEANS), []);
+  // 豆のログが1件も無い店は一覧に出さない。NOWだけでなく全状態で数える
+  // （売り切れしかない店は「ログが取れない」ではない）
+  const allCountByRoaster = useMemo(() => countAllByRoaster(BEANS), []);
   const filteredRoasters = useMemo(
-    () => filterRoasters(ROASTERS, nowCountByRoaster, { query }),
-    [query, nowCountByRoaster]);
+    () => filterRoasters(ROASTERS, nowCountByRoaster, { query }, allCountByRoaster),
+    [query, nowCountByRoaster, allCountByRoaster]);
 
   /* ページング（列数 × 10行 = 1ページの件数）— モードで対象リストを切替。
      列数は画面幅から決める。以前は「自動/2/3/4/5/6」の7ボタンを豆より上に
