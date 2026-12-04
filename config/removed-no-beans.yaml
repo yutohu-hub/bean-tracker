@@ -1,0 +1,527 @@
+# 図鑑から外した店。ECサイトから豆が1件も取れなかったもの。
+#
+# 名前だけ並んで押しても何も無い店は、図鑑として正しくない。正確性を採って
+# 外した。145店。
+#
+# ■ 外す条件（2026-11-30 の巡回結果、豆 10,967件で判定）
+#
+#   毎時の巡回で豆が0件  かつ  手書きの豆も0件
+#
+#   手書きの豆だけで出ている3店（Gardelli / Lucent Coffee / BERTH COFFEE、
+#   計17件）は外していない。画面に豆が出ているので。
+#
+#   このブランチで直して商品が取れるようになった11店も外していない
+#   （Kaffa / Doubleshot / 小川珈琲 / 谷中コーヒー / Coffee Stopover /
+#     Coffee Libre / Manufact / Coffee Circle / Coffee Tonya PH /
+#     Fritz / Laynes Espresso）。次の巡回で豆が出る。
+#
+# ■ 戻し方
+#
+# config/roasters.yaml からは外していないので、毎時の巡回は続く。
+# 店が商品を出すようになれば、巡回が図鑑のロースター欄を作り直すので
+# 自動で戻る（scripts/build_frontend_data.py の「種に無い店だけメタ情報を作る」）。
+# 手で戻したいときは、この一覧と git の履歴から拾える。
+#
+# ■ 取れなかった理由の内訳（豆0件165店を叩いて数えたもの）
+#
+#   45店  sitemapはあるが商品ページが載っていない
+#   43店  つながらない
+#   36店  sitemapが無く、一覧にも商品リンクが無い
+#   18店  403 / 404 / 410 / 429 / 526 で店ごと弾かれている
+#   10店  一覧から拾えるが商品ページにJSON-LDが無い
+#
+# こちらの直し方の問題ではなく、店のサイトが機械に商品を出していない。
+
+removed:
+  - name: "The Espresso Lab"
+    country: "AE"
+    key: espressolab          # africaMideast / Dubai
+  - name: "Kaffeefabrik"
+    country: "AT"
+    key: kaffefabrik          # europe / Vienna
+  - name: "Small Batch"
+    country: "AU"
+    key: smallbatch          # oceania / Melbourne
+  - name: "Toby's Estate Coffee Roasters"
+    country: "AU"
+    key: tobysestate          # oceania / シドニー
+  - name: "OR Coffee Antwerp"
+    country: "BE"
+    key: orea          # europe / Antwerp
+  - name: "Café Orfeu"
+    country: "BR"
+    key: orfeu          # latinAmerica / São Paulo
+  - name: "Lucca Cafés"
+    country: "BR"
+    key: kaffa_br          # latinAmerica / São Paulo
+  - name: "Octavio Café"
+    country: "BR"
+    key: octavio          # latinAmerica / São Paulo
+  - name: "Suplicy Cafés"
+    country: "BR"
+    key: suplicy          # latinAmerica / São Paulo
+  - name: "Um Coffee Co"
+    country: "BR"
+    key: umcoffee          # latinAmerica / São Paulo
+  - name: "Detour Coffee Roasters"
+    country: "CA"
+    key: detourcoffee          # northAmerica / ハミルトン
+  - name: "Hatch Specialty Coffee"
+    country: "CA"
+    key: hatch          # northAmerica / Vancouver
+  - name: "Rast Kaffee"
+    country: "CH"
+    key: rast          # europe / Zurich
+  - name: "Seesaw Coffee"
+    country: "CN"
+    key: seesaw          # eastAsia / 上海
+  - name: "Café San Alberto"
+    country: "CO"
+    key: sanalberto          # latinAmerica / Buenavista
+  - name: "Pergamino"
+    country: "CO"
+    key: pergamino          # latinAmerica / Medellín
+  - name: "The Miners"
+    country: "CZ"
+    key: theminers          # europe / プラハ
+  - name: "Companion Coffee"
+    country: "DE"
+    key: companion          # europe / Berlin
+  - name: "Tres Cabezas"
+    country: "DE"
+    key: tresixteen          # europe / Berlin
+  - name: "Van Dyck"
+    country: "DE"
+    key: fjordcologne          # europe / Cologne
+  - name: "Great Coffee"
+    country: "DK"
+    key: greatcoffee          # nordic / Aarhus
+  - name: "Kontra Coffee"
+    country: "DK"
+    key: kontra          # nordic / København
+  - name: "Risteriet Coffee"
+    country: "DK"
+    key: risteriet          # nordic / København
+  - name: "Sonora Coffee"
+    country: "DK"
+    key: sonora          # nordic / København
+  - name: "Puchero"
+    country: "ES"
+    key: pergamino_es          # europe / Madrid
+  - name: "Toma Café"
+    country: "ES"
+    key: hola2          # europe / Madrid
+  - name: "Tomoca Coffee"
+    country: "ET"
+    key: tomoca          # africaMideast / Addis Ababa
+  - name: "Helsinki Coffee Roastery"
+    country: "FI"
+    key: helsinkiroastery          # nordic / Helsinki
+  - name: "Mokkamestarit"
+    country: "FI"
+    key: mokkamestarit          # nordic / Helsinki
+  - name: "Paahtimo Papu"
+    country: "FI"
+    key: papu          # nordic / Porvoo
+  - name: "Turun Kahvipaahtimo"
+    country: "FI"
+    key: turun          # nordic / Turku
+  - name: "Café Lomi"
+    country: "FR"
+    key: lomi          # europe / Paris
+  - name: "Atkinsons Coffee"
+    country: "GB"
+    key: atkinsons          # uk / Lancaster
+  - name: "Extract Coffee"
+    country: "GB"
+    key: extract          # uk / Bristol
+  - name: "Foundation Coffee"
+    country: "GB"
+    key: foundationmcr          # uk / Manchester
+  - name: "OddKin Coffee"
+    country: "GB"
+    key: oddkin          # uk / Bristol
+  - name: "LCC Roastery"
+    country: "HK"
+    key: lccroastery          # eastAsia / 香港 / ランタオ島
+  - name: "Rias Coffee Roaster"
+    country: "HK"
+    key: rias          # eastAsia / 香港 / 深水埗
+  - name: "The Cupping Room"
+    country: "HK"
+    key: cuppingroom          # eastAsia / 香港
+  - name: "Casino Mocca"
+    country: "HU"
+    key: casinomocca          # europe / Budapest
+  - name: "Anomali Coffee"
+    country: "ID"
+    key: anomali          # seAsiaIndia / Jakarta
+  - name: "Seniman Coffee"
+    country: "ID"
+    key: seniman          # seAsiaIndia / Bali
+  - name: "Tanamera Coffee"
+    country: "ID"
+    key: tanamera          # seAsiaIndia / Jakarta
+  - name: "GB Roasters"
+    country: "IN"
+    key: gbroasters          # seAsiaIndia / バンガロール
+  - name: "KC Roasters"
+    country: "IN"
+    key: kcroasters          # seAsiaIndia / Mumbai
+  - name: "Te & Kaffi"
+    country: "IS"
+    key: teogkaffi          # nordic / Reykjavík
+  - name: "Orsonero"
+    country: "IT"
+    key: orsonero          # europe / Milan
+  - name: "% Arabica"
+    country: "JP"
+    key: arabica          # eastAsia / 京都
+  - name: "Amameria Espresso"
+    country: "JP"
+    key: amameria          # eastAsia / 東京
+  - name: "And Coffee Roasters"
+    country: "JP"
+    key: kumamotoroast          # eastAsia / 熊本 / 上通
+  - name: "Bear Pond Espresso"
+    country: "JP"
+    key: bearpond          # eastAsia / 東京
+  - name: "Brooklyn Roasting Osaka"
+    country: "JP"
+    key: brooklynroast          # eastAsia / 大阪 / 北浜
+  - name: "Circus Coffee"
+    country: "JP"
+    key: circuscoffee          # eastAsia / 京都 / 紫竹
+  - name: "Coffee County"
+    country: "JP"
+    key: county          # eastAsia / 福岡
+  - name: "Coffee Wrights"
+    country: "JP"
+    key: coffeewrights          # eastAsia / 東京
+  - name: "Golpie Coffee"
+    country: "JP"
+    key: golpie          # eastAsia / 名古屋 / 覚王山
+  - name: "Kaikado Café"
+    country: "JP"
+    key: kaikado          # eastAsia / 京都 / 河原町
+  - name: "Kannon Coffee"
+    country: "JP"
+    key: kannon          # eastAsia / 名古屋
+  - name: "Koffee Mameya"
+    country: "JP"
+    key: mameya          # eastAsia / 東京
+  - name: "Little Nap Coffee"
+    country: "JP"
+    key: littlenap          # eastAsia / 東京
+  - name: "Manu Coffee"
+    country: "JP"
+    key: manu          # eastAsia / 福岡
+  - name: "Marufuku Coffee"
+    country: "JP"
+    key: marufuku          # eastAsia / 大阪 / 難波
+  - name: "Mel Coffee Roasters"
+    country: "JP"
+    key: mel          # eastAsia / 大阪
+  - name: "Morihico"
+    country: "JP"
+    key: morihico          # eastAsia / 札幌 / 円山
+  - name: "Nem Coffee & Espresso"
+    country: "JP"
+    key: nem          # eastAsia / 東京
+  - name: "Nozy Coffee"
+    country: "JP"
+    key: nozy          # eastAsia / 東京
+  - name: "Obscura Coffee"
+    country: "JP"
+    key: obscura          # eastAsia / 東京
+  - name: "Okaffe Kyoto"
+    country: "JP"
+    key: okaffe          # eastAsia / 京都 / 四条
+  - name: "Paddlers Coffee"
+    country: "JP"
+    key: paddlers          # eastAsia / 東京 / 西原
+  - name: "Sarutahiko Coffee"
+    country: "JP"
+    key: sarutahiko          # eastAsia / 東京
+  - name: "Saza Coffee"
+    country: "JP"
+    key: saza          # eastAsia / ひたちなか
+  - name: "Setouchi Coffee"
+    country: "JP"
+    key: setouchi          # eastAsia / 尾道 / 広島
+  - name: "Streamer Coffee"
+    country: "JP"
+    key: streamer          # eastAsia / 東京
+  - name: "Suzuki Coffee"
+    country: "JP"
+    key: niigataroast          # eastAsia / 新潟
+  - name: "Switch Coffee"
+    country: "JP"
+    key: switch          # eastAsia / 東京
+  - name: "Takamura Coffee"
+    country: "JP"
+    key: takamura          # eastAsia / 大阪
+  - name: "Trunk Coffee"
+    country: "JP"
+    key: trunk          # eastAsia / 名古屋
+  - name: "Unir"
+    country: "JP"
+    key: unir          # eastAsia / 京都 / 長岡京
+  - name: "Unlimited Coffee"
+    country: "JP"
+    key: unlimited          # eastAsia / 東京
+  - name: "Walden Woods Kyoto"
+    country: "JP"
+    key: walden          # eastAsia / 京都 / 五条
+  - name: "Zhyvago Coffee"
+    country: "JP"
+    key: zhyvago          # eastAsia / 恩納村
+  - name: "iki ESPRESSO TOKYO"
+    country: "JP"
+    key: iki          # eastAsia / 東京 / 清澄白河
+  - name: "丸山珈琲"
+    country: "JP"
+    key: maruyama          # eastAsia / 軽井沢
+  - name: "堀口珈琲"
+    country: "JP"
+    key: horiguchi          # eastAsia / 東京
+  - name: "Vava Coffee"
+    country: "KE"
+    key: vava          # africaMideast / Nairobi
+  - name: "Anthracite Coffee"
+    country: "KR"
+    key: anthracite          # eastAsia / Seoul
+  - name: "Bean Brothers"
+    country: "KR"
+    key: beanbrothers          # eastAsia / ソウル
+  - name: "Center Coffee"
+    country: "KR"
+    key: center          # eastAsia / Seoul
+  - name: "Felt Coffee"
+    country: "KR"
+    key: felt          # eastAsia / ソウル
+  - name: "Momos Coffee"
+    country: "KR"
+    key: momos          # eastAsia / Busan
+  - name: "Namusairo"
+    country: "KR"
+    key: namusairo          # eastAsia / ソウル
+  - name: "Terarosa"
+    country: "KR"
+    key: terarosa          # eastAsia / 江陵
+  - name: "Rocket Bean Roastery"
+    country: "LV"
+    key: rocketbean          # europe / Riga
+  - name: "Cardinal Casa de Café"
+    country: "MX"
+    key: cardinal          # latinAmerica / Ciudad de México
+  - name: "VCR"
+    country: "MY"
+    key: vcr          # seAsiaIndia / Kuala Lumpur
+  - name: "Headfirst Coffee"
+    country: "NL"
+    key: headfirst          # europe / Amsterdam
+  - name: "LOT61 Coffee"
+    country: "NL"
+    key: lot61          # europe / Amsterdam
+  - name: "Lot Sixty One Coffee Roasters"
+    country: "NL"
+    key: lotsixtyone          # europe / アムステルダム
+  - name: "Man met Bril Koffie"
+    country: "NL"
+    key: manmetbril          # europe / ロッテルダム
+  - name: "White Label Coffee"
+    country: "NL"
+    key: whitelabel          # europe / Amsterdam
+  - name: "Det Lille Kaffekompani"
+    country: "NO"
+    key: detlille          # nordic / Bergen
+  - name: "Jacobsen & Svart"
+    country: "NO"
+    key: jacobsensvart          # nordic / Trondheim
+  - name: "Jacu Coffee Roastery"
+    country: "NO"
+    key: jacu          # nordic / Ålesund
+  - name: "Java Espressobar"
+    country: "NO"
+    key: java          # nordic / Oslo
+  - name: "Kaffebrenneriet"
+    country: "NO"
+    key: kaffebrenneriet          # nordic / Oslo
+  - name: "Kaffemisjonen"
+    country: "NO"
+    key: kaffemisjonen          # nordic / Bergen
+  - name: "Solberg & Hansen"
+    country: "NO"
+    key: solberghansen          # nordic / Oslo
+  - name: "Talor & Jørgen"
+    country: "NO"
+    key: talorjorgen          # nordic / Oslo
+  - name: "Talormade"
+    country: "NO"
+    key: talormade          # nordic / Oslo
+  - name: "Origen Tostadores"
+    country: "PE"
+    key: origentost          # latinAmerica / Lima
+  - name: "HAYB"
+    country: "PL"
+    key: hayb          # europe / Warsaw
+  - name: "Bourbon Coffee"
+    country: "RW"
+    key: bourbonrw          # africaMideast / Kigali
+  - name: "Gringo Nordic"
+    country: "SE"
+    key: gringo          # nordic / Göteborg
+  - name: "Kaffekaross"
+    country: "SE"
+    key: kaffekaross          # nordic / Göteborg
+  - name: "Kaffelabbet"
+    country: "SE"
+    key: kaffelabbet          # nordic / Stockholm
+  - name: "Apartment Coffee"
+    country: "SG"
+    key: apartment          # seAsiaIndia / Singapore
+  - name: "Akha Ama Coffee"
+    country: "TH"
+    key: gallerych          # seAsiaIndia / Chiang Mai
+  - name: "Pacamara Coffee"
+    country: "TH"
+    key: pacamara          # seAsiaIndia / Bangkok
+  - name: "Ristr8to"
+    country: "TH"
+    key: ristr8to          # seAsiaIndia / Chiang Mai
+  - name: "Roast Coffee"
+    country: "TH"
+    key: roast          # seAsiaIndia / Bangkok
+  - name: "Kronotrop"
+    country: "TR"
+    key: kronotrop          # africaMideast / Istanbul
+  - name: "COFFEE LOVER's PLANET"
+    country: "TW"
+    key: coffeeloversplanet          # eastAsia / 台北
+  - name: "Fika Fika Cafe"
+    country: "TW"
+    key: fikafika          # eastAsia / 台北
+  - name: "GABEE"
+    country: "TW"
+    key: gabee          # eastAsia / 台北
+  - name: "JC咖啡 Justin Coffee"
+    country: "TW"
+    key: justincoffee          # eastAsia / 新北
+  - name: "SSSCAFE"
+    country: "TW"
+    key: ssscafe          # eastAsia / 台北市
+  - name: "Simple Kaffa"
+    country: "TW"
+    key: simplekaffa          # eastAsia / 台北
+  - name: "kafeD"
+    country: "TW"
+    key: kafed          # eastAsia / 台北
+  - name: "kakalove cafe"
+    country: "TW"
+    key: kakalove          # eastAsia / 嘉義
+  - name: "Archetype Coffee"
+    country: "US"
+    key: archetype          # northAmerica / Omaha
+  - name: "Barefoot Coffee"
+    country: "US"
+    key: barefoot          # northAmerica / San Jose
+  - name: "Blue Bottle"
+    country: "US"
+    key: bluebottle          # northAmerica / Oakland
+  - name: "Café Grumpy"
+    country: "US"
+    key: grumpy          # northAmerica / New York
+  - name: "Coava Coffee"
+    country: "US"
+    key: coava          # northAmerica / Portland
+  - name: "Cuvée Coffee"
+    country: "US"
+    key: cuvee          # northAmerica / Austin
+  - name: "Halfwit Coffee"
+    country: "US"
+    key: halfwit          # northAmerica / Chicago
+  - name: "Honest Coffee"
+    country: "US"
+    key: honest          # northAmerica / Nashville
+  - name: "Little Wolf Coffee"
+    country: "US"
+    key: littlewolf          # northAmerica / Amherst
+  - name: "Maru Coffee"
+    country: "US"
+    key: maru          # northAmerica / Los Angeles
+  - name: "Milstead & Co"
+    country: "US"
+    key: milstead          # northAmerica / Seattle
+  - name: "Slate Coffee Roasters"
+    country: "US"
+    key: slate          # northAmerica / Seattle
+  - name: "Victrola Coffee"
+    country: "US"
+    key: victrola          # northAmerica / Seattle
+  - name: "Shin Coffee"
+    country: "VN"
+    key: shin          # seAsiaIndia / Ho Chi Minh
+  - name: "Father Coffee"
+    country: "ZA"
+    key: father          # africaMideast / Johannesburg
+  - name: "Origin Coffee Roasting"
+    country: "ZA"
+    key: originza          # africaMideast / Cape Town
+
+  # ---- 2回目: goods を外したあとに豆0件になった店 ----
+  # 器具・催し・試験用の商品を図鑑から外した結果、売っているものが
+  # 1件も豆でなくなった店を含む（Sample Coffee は試飲セットと洗剤と
+  # パーツだけ、No Coffee はバッグとキーホルダーと缶だけ）。
+  - name: "Sample Coffee"
+    country: "AU"
+    key: samecafe          # oceania
+  - name: "Doubleshot"
+    country: "CZ"
+    key: doubleshot          # europe
+  - name: "Coffee Circle"
+    country: "DE"
+    key: coffeecircle          # europe
+  - name: "Laynes Espresso"
+    country: "GB"
+    key: laynes          # uk
+  - name: "No Coffee"
+    country: "JP"
+    key: nocoffee          # eastAsia
+  - name: "Ogawa Coffee"
+    country: "JP"
+    key: ogawa          # eastAsia
+  - name: "Yanaka Coffee"
+    country: "JP"
+    key: yanaka          # eastAsia
+  - name: "Coffee Libre"
+    country: "KR"
+    key: coffeelibre          # eastAsia
+  - name: "Fritz Coffee"
+    country: "KR"
+    key: fritz          # eastAsia
+  - name: "Manufact Coffee"
+    country: "KR"
+    key: manufact          # eastAsia
+  - name: "Kaffa"
+    country: "NO"
+    key: kaffaoslo          # nordic
+  - name: "Coffee Tonya PH"
+    country: "PH"
+    key: coffeetonyaph          # seAsiaIndia
+  - name: "Coffee Stopover"
+    country: "TW"
+    key: coffeestopover          # eastAsia
+
+  # ---- 3回目: NOW が0の店（いま売っている豆が1件も取れない）----
+  # どれも在庫も売り切れも無く、過去の記録（ARCHIVE）しか残っていない。
+  # 巡回は続けているので、また豆が取れるようになれば自動で戻る。
+  - name: "Beasty Coffee"
+    country: "JP"
+    key: beasty          # eastAsia / ARCHIVE 6件
+  - name: "Friedhats"
+    country: "NL"
+    key: friedhats          # europe / ARCHIVE 12件
+  - name: "Barista Parlor"
+    country: "US"
+    key: baristaparlor          # northAmerica / ARCHIVE 5件

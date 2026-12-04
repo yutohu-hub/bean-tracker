@@ -100,10 +100,28 @@ export function countNowByRoaster(beans) {
   return m;
 }
 
+export function countAllByRoaster(beans) {
+  const m = {};
+  for (const b of beans) m[b.r] = (m[b.r] || 0) + 1;
+  return m;
+}
+
 // ロースター一覧。在庫の多い順 → 名前順
-export function filterRoasters(roasters, nowCount, f) {
+//
+// いま買える豆（NOW）が1件も無い店は出さない。名前だけ並んで押しても
+// 何も無い店は、図鑑として正しくない。実測（2026-11）では431店のうち
+// 156店が豆0件、さらに3店が過去の記録しか残っていない状態だった。
+//
+// 数えるのは NOW だけ。売り切れや過去の記録しか無い店は、いまその店の
+// 棚から豆のログが取れていないということなので出さない。
+// （前は全状態の合計で見ていたが、それだと ARCHIVE しか無い店が残る）
+//
+// 一覧から消えても店の情報は残してある。巡回で豆が取れるようになれば
+// その周から自動で戻る（データを消すのではなく、出し方で決めている）。
+export function filterRoasters(roasters, nowCount, f, allCount) {
   const q = (f.query || "").trim().toLowerCase();
   return Object.entries(roasters)
+    .filter(([k]) => !allCount || (nowCount[k] || 0) > 0)
     .filter(([, r]) =>
       (!q || r.name.toLowerCase().includes(q) || (r.city || "").toLowerCase().includes(q)
         || (r.country || "").toLowerCase().includes(q)))
